@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEVHEX — Six people, one git history</title>
+  <meta name="description" content="Quorum is a six-person product team. Meet the people, see what we've shipped, and get in touch." />
+
+  <!-- Google Fonts: a display face, a body face, and a monospace face for code-style details -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Lets keyboard/screen-reader users jump past the header straight to content -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">DEVHEX<span class="logo-dot">_</span></a>
+
+      <nav class="nav">
+        <ul class="nav-list" id="navList">
+          <li><a href="#team">Team</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme toggle: one button, two icons. CSS shows/hides the right icon based on data-theme -->
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.6" y1="4.6" x2="6.8" y2="6.8"></line>
+            <line x1="17.2" y1="17.2" x2="19.4" y2="19.4"></line>
+            <line x1="4.6" y1="19.4" x2="6.8" y2="17.2"></line>
+            <line x1="17.2" y1="6.8" x2="19.4" y2="4.6"></line>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+        </button>
+
+        <!-- Hamburger: only visible on small screens, toggles the nav list open/closed -->
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navList" aria-label="Open menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">A small team, a lot of commits</p>
+          <h1 aria-label="Six people. One git history.">
+            <span id="typewriterLine1" class="typewriter-line" aria-hidden="true">Six people.</span><br />
+            <span id="typewriterLine2" class="typewriter-line" aria-hidden="true">One git history.</span>
+          </h1>
+          <p class="hero-lede">
+            We're DEVHEX — a small product team that designs, builds, and ships software together.
+            Here's who's behind the commits, and what we've made.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View the work</a>
+            <a class="btn btn-outline" href="#team">Meet the team</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filled by renderStats() in script.js -->
+      <div class="container stats-row" id="statsRow"></div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section class="section" id="team">
+      <div class="container">
+        <p class="eyebrow">The team</p>
+        <h2>Meet the six people behind it</h2>
+
+        <!-- Filled by renderContribGraph() in script.js -->
+        <div class="contrib-graph" id="contribGraph" aria-hidden="true"></div>
+
+        <!-- Filled by renderTeam() in script.js -->
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <p class="eyebrow">The work</p>
+        <h2>What we've shipped</h2>
+
+        <!-- Filled by renderFilters() in script.js -->
+        <div class="filter-row" id="filterRow"></div>
+
+        <!-- Filled by renderProjects() in script.js -->
+        <div class="project-grid" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">Get in touch</p>
+          <h2>Want to build something with us?</h2>
+          <p>
+            Tell us about your project, or just say hi. This demo form validates your input and
+            saves it to your browser's local storage — no email is actually sent.
+          </p>
+          <!-- Filled by updateInboxCount() in script.js -->
+          <p class="inbox-count" id="inboxCount"></p>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" />
+            <span class="error" id="nameError"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" />
+            <span class="error" id="emailError"></span>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5"></textarea>
+            <span class="error" id="messageError"></span>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <p class="form-success" id="formSuccess" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="logo">DEVHEX<span class="logo-dot">_</span></p>
+      <p class="footer-note">&copy; <span id="year"></span> Devhex. Built with HTML, CSS, and vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
